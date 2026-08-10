@@ -33,10 +33,16 @@ MILENASHOES/
     ├── og-cover.webp               # Imagen Open Graph
     ├── banner-festivo.webp         # Banner sección festiva
     ├── Banner/
-    │   ├── BANNER-PC.webp          # Banner hero — escritorio/tablet (picture > source por defecto)
-    │   ├── BANNER-CEL.webp         # Banner hero — móvil (picture > source max-width:700px)
-    │   ├── PROMO-1.webp … PROMO-4.webp  # Banners promocionales (medias gratis)
-    ├── 1.webp … 185.webp          # Fotos de productos (WebP, numeración = ID del Excel)
+    │   ├── BANNER-PC.webp          # Banner hero — imagen fallback/poster (picture > source por defecto)
+    │   ├── BANNER-CEL.webp         # Banner hero — móvil (picture > source max-width:700px, sin video para ahorrar datos)
+    │   ├── Banner-Hero.mp4         # Video de fondo del hero (desktop/tablet >700px, autoplay muted loop). Fuente original con marca de agua NO se versiona (ver .gitignore)
+    │   ├── PROMO-1.webp … PROMO-4.webp  # Banners promocionales (medias gratis) — ya no se muestran en index.html (reemplazados por #conjuntos), se conservan por si se reusan
+    ├── Conjuntos-Deportivos/
+    │   └── conjunto-{color}.webp   # 8 conjuntos deportivos (camiseta+short, Adidas/Nike). Sección #conjuntos en index.html
+    ├── Regalos/
+    │   ├── Reg-Hombre.webp, Reg-Mujer.webp   # Fotos actuales del kit de regalo
+    │   └── Viejo/                  # Fotos anteriores del kit, archivadas
+    ├── 1.webp … 365.webp          # Fotos de productos (WebP, numeración = ID del Excel)
     ├── galeria-1.webp … galeria-5.webp  # Fotos de galería
     └── LISTA ZAPATILLAS.xlsx       # BASE DE DATOS MAESTRA del inventario
 
@@ -46,9 +52,9 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 ## Estructura de páginas (v3 jun-2026)
 
 ### index.html — Secciones en orden:
-1. `#inicio` — Banner hero responsive (`<picture>`: BANNER-CEL.webp en móvil ≤700px, BANNER-PC.webp en el resto) — link a productos.html
-2. `#novedades` — Carrusel de productos populares (15 modelos)
-3. `#promociones` — Grid 2×2 de banners PROMO-1 a PROMO-4 (link a WA)
+1. `#inicio` — Banner hero: video de fondo (Banner-Hero.mp4, autoplay muted loop) en >700px con overlay de texto (promo medias gratis); imagen estática BANNER-CEL.webp en móvil ≤700px — link a productos.html
+2. `#novedades` — Carrusel de productos populares (auto-scroll)
+3. `#conjuntos` — Carrusel auto-scroll de 8 conjuntos deportivos (assets/Conjuntos-Deportivos/), marco dorado, click abre lightbox con navegación prev/next/swipe/teclado y botón "Cotizar ahora" a WhatsApp (reemplazó el banner de #promociones)
 4. `#colecciones` — Cards mujer / hombre → link a productos.html?gen=M/H
 5. `#festivo` — Ocasiones especiales: Cumpleaños, Aniversario, Amor y Amistad, Navidad
 6. `#testimonios` — 17 reseñas Google-style (11 nuevas + 6 anteriores)
@@ -132,7 +138,7 @@ El catálogo está **hardcodeado** en el array `CATALOG` dentro del `<script>` d
 
 ## Cómo publicar cambios
 ```bash
-cd C:\Users\Manuel\Downloads\MILENASHOES
+cd C:\Users\Manuel\Desktop\MILENASHOES
 git add -A
 git commit -m "descripción del cambio"
 git push origin main

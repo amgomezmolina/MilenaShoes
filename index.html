@@ -151,10 +151,23 @@
 
     /* ── HERO BANNER ── */
     #inicio { padding-top: 80px; margin: 0; display: block; line-height: 0; background: #060606; }
-    .hero-banner-link { display: block; line-height: 0; }
+    .hero-banner-link { display: block; line-height: 0; position: relative; }
     .hero-banner-img { width: 100%; height: auto; display: block; }
     @media(max-width:960px) { #inicio { padding-top: 66px; } }
     @media(max-width:700px) { #inicio { padding-top: 58px; } }
+    /* Video de fondo (reemplaza la imagen estatica en pantallas >700px) */
+    .hero-video { display: none; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+    .hero-text-overlay {
+      display: none; position: absolute; inset: 0; z-index: 2; flex-direction: column; justify-content: center;
+      padding: 0 6vw; background: linear-gradient(100deg, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.4) 42%, rgba(0,0,0,0.1) 72%, rgba(0,0,0,0) 100%);
+    }
+    .hero-ov-tag { font-size: 0.7rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .hero-ov-title { font-family: 'Playfair Display', serif; font-weight: 700; font-size: clamp(1.7rem,3.6vw,3rem); color: #fff; line-height: 1.18; margin-bottom: 16px; max-width: 620px; text-wrap: balance; }
+    .hero-ov-title em { color: var(--gold); font-style: normal; }
+    .hero-ov-sub { font-size: 0.95rem; color: #ddd; margin-bottom: 26px; font-weight: 300; }
+    .hero-ov-cta { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #111; background: var(--gold); padding: 14px 26px; transition: all 0.3s; }
+    .hero-banner-link:hover .hero-ov-cta { background: #fff; transform: translateY(-1px); }
+    @media(min-width:701px) { .hero-video { display: block; } .hero-text-overlay { display: flex; } }
 
     /* ── COMMON SECTION ── */
     section { padding: 100px 48px; }
@@ -186,20 +199,18 @@
     .btn-catalog:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
     @media(max-width:700px) { #novedades { padding: 28px 0 56px; } #novedades .s-center { padding: 0 24px; margin-bottom: 28px; } }
 
-    /* ── PROMOCIONES SLIDER ── */
-    #promociones { background: #000; padding: 0; position: relative; }
-    .promo-slider { position: relative; overflow: hidden; line-height: 0; user-select: none; }
-    .promo-slides { display: flex; transition: transform 0.55s cubic-bezier(0.4,0,0.2,1); }
-    .promo-slide { flex: 0 0 100%; display: block; line-height: 0; }
-    .promo-slide img { width: 100%; height: auto; display: block; }
-    .promo-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 3; }
-    .promo-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.7); cursor: pointer; transition: all 0.3s; padding: 0; }
-    .promo-dot.active { background: #fff; transform: scale(1.35); border-color: #fff; }
-    .promo-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.42); border: none; color: #fff; font-size: 1.6rem; width: 44px; height: 44px; cursor: pointer; z-index: 3; display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px); transition: background 0.3s; }
-    .promo-nav:hover { background: rgba(0,0,0,0.72); }
-    .promo-prev { left: 10px; }
-    .promo-next { right: 10px; }
-    @media(max-width:700px) { .promo-nav { width: 36px; height: 36px; font-size: 1.2rem; } .promo-dots { bottom: 10px; } }
+    /* ── CONJUNTOS DEPORTIVOS (carrusel automatico, mismo estilo que "Disponibles ahora") ── */
+    #conjuntos { background: var(--bg); overflow: hidden; padding: 48px 0; }
+    #conjuntos .s-center { padding: 0 48px; margin-bottom: 28px; }
+    .conj-wrap { overflow: hidden; }
+    .conj-track { display: flex; gap: 14px; width: max-content; animation: conjScroll 110s linear infinite; padding: 0 7px; }
+    @media (hover: hover) and (pointer: fine) { .conj-track:hover { animation-play-state: paused; } }
+    @keyframes conjScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .conj-card { width: 210px; flex-shrink: 0; display: block; border: 2px solid var(--gold); overflow: hidden; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; }
+    .conj-card:hover { transform: translateY(-5px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
+    .conj-img { width: 210px; height: 262px; object-fit: cover; display: block; transition: transform 0.5s ease; }
+    .conj-card:hover .conj-img { transform: scale(1.06); }
+    @media(max-width:700px) { #conjuntos { padding: 28px 0 40px; } #conjuntos .s-center { padding: 0 24px; margin-bottom: 28px; } .conj-card { width: 168px; } .conj-img { width: 168px; height: 210px; } }
 
     /* ── SCROLL INDICATOR ── */
     .scroll-sep { background: #060606; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 0 8px; }
@@ -252,6 +263,11 @@
     .lightbox-wa svg { flex-shrink: 0; width: 14px; height: 14px; }
     .lightbox-close { position: absolute; top: 18px; right: 24px; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.4); color: #fff; font-size: 1.4rem; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .lightbox-close:hover { border-color: var(--gold); color: var(--gold); }
+    .lightbox-arrow { position: fixed; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 1px solid rgba(255,255,255,0.3); background: rgba(0,0,0,0.4); color: #fff; font-size: 1.8rem; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 1101; transition: all 0.3s; }
+    .lightbox-arrow:hover { border-color: var(--gold); color: var(--gold); }
+    .lightbox-arrow-l { left: 14px; }
+    .lightbox-arrow-r { right: 14px; }
+    @media(max-width:700px) { .lightbox-arrow { width: 38px; height: 38px; font-size: 1.3rem; } .lightbox-arrow-l { left: 6px; } .lightbox-arrow-r { right: 6px; } }
 
     /* ── TESTIMONIOS CAROUSEL ── */
     #testimonios { background: var(--bg); padding-top: 48px; }
@@ -319,11 +335,6 @@
     .car-img { width: 200px; height: 200px; object-fit: cover; display: block; transition: transform 0.5s ease; }
     .car-card:hover .car-img { transform: scale(1.06); }
 
-    /* ── PROMOS: imagen completa sin cortes ── */
-    .promo-slider { max-width: 960px; margin: 0 auto; }
-    .promo-slide img { width: 100%; height: auto; display: block; }
-    /* ── CARRUSEL: fotos más grandes ── */
-
     /* ── PAGOS (estático) ── */
     #pagos { background: var(--bg-3); padding: 52px 48px; }
     .pagos-hdr { text-align: center; margin-bottom: 32px; }
@@ -388,6 +399,7 @@
   <ul class="nav-links">
     <li><a href="#inicio">Inicio</a></li>
     <li><a href="#colecciones">Colecciones</a></li>
+    <li><a href="#conjuntos">Conjuntos</a></li>
     <li><a href="productos.html">Catálogo</a></li>
     <li><a href="nosotros.html">Nosotros</a></li>
     <li><a href="#testimonios">Reseñas</a></li>
@@ -419,6 +431,24 @@
         fetchpriority="high"
       >
     </picture>
+    <!-- Video de fondo: solo pantallas >700px. En movil se queda la imagen estatica de arriba (ahorra datos). -->
+    <video
+      class="hero-video"
+      id="heroVideo"
+      autoplay muted loop playsinline preload="auto"
+      poster="assets/Banner/BANNER-PC.webp"
+      width="1600" height="720"
+      aria-hidden="true"
+      disablePictureInPicture disableRemotePlayback
+    >
+      <source src="assets/Banner/Banner-Hero.mp4" type="video/mp4">
+    </video>
+    <div class="hero-text-overlay">
+      <p class="hero-ov-tag rv">Milena's Shoes</p>
+      <h1 class="hero-ov-title rv d1">Compra 1 par y recibe<br>1 par de medias <em>gratis</em></h1>
+      <p class="hero-ov-sub rv d2">Zapatillas importadas · Envíos a todo Colombia</p>
+      <span class="hero-ov-cta rv d3">Ver catálogo&nbsp;→</span>
+    </div>
   </a>
 </section>
 
@@ -443,31 +473,80 @@
   </div>
 </section>
 
-<!-- ═══════════ PROMOCIONES SLIDER ═══════════ -->
-<section id="promociones">
-  <div class="promo-slider" id="promoSlider">
-    <div class="promo-slides" id="promoSlides">
-      <a class="promo-slide" href="https://wa.me/573227155957?text=Hola%20Milena's%20Shoes!%20Vi%20la%20promo%20de%20medias%20gratis%20y%20quiero%20aprovecharla.%20%C2%BFQu%C3%A9%20modelos%20hay%20disponibles%3F" target="_blank" rel="noopener">
-        <img src="assets/Banner/PROMO-1.webp" alt="Milena's Shoes — compra zapatillas y recibe medias gratis. Modelo blanco borgoña." loading="eager">
-      </a>
-      <a class="promo-slide" href="https://wa.me/573227155957?text=Hola%20Milena's%20Shoes!%20Vi%20la%20promo%20de%20medias%20gratis%20y%20quiero%20aprovecharla.%20%C2%BFQu%C3%A9%20modelos%20hay%20disponibles%3F" target="_blank" rel="noopener">
-        <img src="assets/Banner/PROMO-2.webp" alt="Milena's Shoes — Nike ZoomX. Compra y recibe medias gratis. Envíos Colombia." loading="lazy">
-      </a>
-      <a class="promo-slide" href="https://wa.me/573227155957?text=Hola%20Milena's%20Shoes!%20Vi%20la%20promo%20de%20medias%20gratis%20y%20quiero%20aprovecharla.%20%C2%BFQu%C3%A9%20modelos%20hay%20disponibles%3F" target="_blank" rel="noopener">
-        <img src="assets/Banner/PROMO-3.webp" alt="Milena's Shoes — Adidas Adizero verde. Por la compra llevas medias gratis." loading="lazy">
-      </a>
-      <a class="promo-slide" href="https://wa.me/573227155957?text=Hola%20Milena's%20Shoes!%20Vi%20la%20promo%20de%20medias%20gratis%20y%20quiero%20aprovecharla.%20%C2%BFQu%C3%A9%20modelos%20hay%20disponibles%3F" target="_blank" rel="noopener">
-        <img src="assets/Banner/PROMO-4.webp" alt="Milena's Shoes — HOKA Transport. Oferta limitada medias gratis." loading="lazy">
-      </a>
+<!-- ═══════════ CONJUNTOS DEPORTIVOS (carrusel) ═══════════ -->
+<section id="conjuntos">
+  <div class="s-center">
+    <p class="s-tag rv" style="color:var(--gold)">Nueva línea</p>
+    <h2 class="s-h2 rv d1" style="color:#fff">Conjuntos <em>Deportivos</em></h2>
+    <p class="s-body rv d2" style="max-width:480px;margin:0 auto;color:#ccc">Camiseta + short, con mochila y diadema a juego. Tallas S a XL. Haz click en cualquier conjunto para verlo en grande.</p>
+  </div>
+  <div class="conj-wrap">
+    <div class="conj-track" id="conjTrack">
+      <div class="conj-card" data-idx="0">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-negro-adidas.webp" alt="Conjunto deportivo Milena's Shoes negro Adidas: camiseta, short y mochila. Tallas S M L" loading="eager">
+      </div>
+      <div class="conj-card" data-idx="1">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-negro-nike.webp" alt="Conjunto deportivo Milena's Shoes negro Nike: camiseta, short y mochila" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="2">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-blanco.webp" alt="Conjunto deportivo Milena's Shoes blanco Adidas: camiseta y short. Tallas S M L XL" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="3">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-rojo.webp" alt="Conjunto deportivo Milena's Shoes rojo Adidas: camiseta, short, mochila y diadema" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="4">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-amarillo.webp" alt="Conjunto deportivo Milena's Shoes amarillo Adidas: camiseta, short y diadema. Tallas S M L XL" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="5">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-rosado.webp" alt="Conjunto deportivo Milena's Shoes rosado Adidas: camiseta, short, mochila y diadema" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="6">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-celeste.webp" alt="Conjunto deportivo Milena's Shoes celeste Adidas: camiseta, short y diadema. Tallas S M XL" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="7">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-lila.webp" alt="Conjunto deportivo Milena's Shoes lila Adidas: camiseta, short, mochila y diadema. Tallas S L" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="0">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-negro-adidas.webp" alt="Conjunto deportivo Milena's Shoes negro Adidas: camiseta, short y mochila. Tallas S M L" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="1">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-negro-nike.webp" alt="Conjunto deportivo Milena's Shoes negro Nike: camiseta, short y mochila" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="2">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-blanco.webp" alt="Conjunto deportivo Milena's Shoes blanco Adidas: camiseta y short. Tallas S M L XL" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="3">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-rojo.webp" alt="Conjunto deportivo Milena's Shoes rojo Adidas: camiseta, short, mochila y diadema" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="4">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-amarillo.webp" alt="Conjunto deportivo Milena's Shoes amarillo Adidas: camiseta, short y diadema. Tallas S M L XL" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="5">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-rosado.webp" alt="Conjunto deportivo Milena's Shoes rosado Adidas: camiseta, short, mochila y diadema" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="6">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-celeste.webp" alt="Conjunto deportivo Milena's Shoes celeste Adidas: camiseta, short y diadema. Tallas S M XL" loading="lazy">
+      </div>
+      <div class="conj-card" data-idx="7">
+        <img class="conj-img" src="assets/Conjuntos-Deportivos/conjunto-lila.webp" alt="Conjunto deportivo Milena's Shoes lila Adidas: camiseta, short, mochila y diadema. Tallas S L" loading="lazy">
+      </div>
     </div>
-    <div class="promo-dots" id="promoDots">
-      <button class="promo-dot active" data-i="0"></button>
-      <button class="promo-dot" data-i="1"></button>
-      <button class="promo-dot" data-i="2"></button>
-      <button class="promo-dot" data-i="3"></button>
+  </div>
+
+  <div class="lightbox" id="conjLightbox">
+    <div class="lightbox-close" id="conjLightboxClose">&times;</div>
+    <button class="lightbox-arrow lightbox-arrow-l" id="conjLightboxPrev" aria-label="Conjunto anterior">&#8249;</button>
+    <button class="lightbox-arrow lightbox-arrow-r" id="conjLightboxNext" aria-label="Siguiente conjunto">&#8250;</button>
+    <div class="lightbox-content">
+      <img id="conjLightboxImg" src="" alt="">
+      <div class="lightbox-title" id="conjLightboxTitle"></div>
+      <div class="lightbox-actions">
+        <a class="lightbox-wa" id="conjLightboxWa" href="#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Cotizar ahora
+        </a>
+      </div>
     </div>
-    <button class="promo-nav promo-prev" id="promoPrev" aria-label="Anterior">&#8249;</button>
-    <button class="promo-nav promo-next" id="promoNext" aria-label="Siguiente">&#8250;</button>
   </div>
 </section>
 
@@ -883,6 +962,17 @@
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
 
+  // ── Hero video: respeta "reducir movimiento" y asegura autoplay muted ──
+  (function () {
+    var heroVideo = document.getElementById('heroVideo');
+    if (!heroVideo) return;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) { heroVideo.removeAttribute('autoplay'); heroVideo.pause(); return; }
+    heroVideo.muted = true;
+    var playPromise = heroVideo.play();
+    if (playPromise && playPromise.catch) playPromise.catch(function () { /* autoplay bloqueado: se queda el poster */ });
+  })();
+
   // ── Mobile nav ──
   const ham        = document.getElementById('ham');
   const mobileNav  = document.getElementById('mobileNav');
@@ -1026,38 +1116,71 @@
     document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeLightbox(); });
   })();
 
-  // ── PROMO SLIDER ──
+  // ── CONJUNTOS: lightbox con zoom + navegación entre conjuntos ──
   (function() {
-    var slides = document.querySelectorAll('.promo-slide');
-    var dots   = document.querySelectorAll('.promo-dot');
-    var track  = document.getElementById('promoSlides');
-    if (!track || slides.length === 0) return;
-    var n = slides.length, cur = 0, timer;
+    var CONJUNTOS = [
+      { file: 'conjunto-negro-adidas.webp', title: 'Conjunto Negro Adidas', color: 'negro Adidas' },
+      { file: 'conjunto-negro-nike.webp',   title: 'Conjunto Negro Nike',   color: 'negro Nike' },
+      { file: 'conjunto-blanco.webp',       title: 'Conjunto Blanco',       color: 'blanco' },
+      { file: 'conjunto-rojo.webp',         title: 'Conjunto Rojo',         color: 'rojo' },
+      { file: 'conjunto-amarillo.webp',     title: 'Conjunto Amarillo',     color: 'amarillo' },
+      { file: 'conjunto-rosado.webp',       title: 'Conjunto Rosado',       color: 'rosado' },
+      { file: 'conjunto-celeste.webp',      title: 'Conjunto Celeste',      color: 'celeste' },
+      { file: 'conjunto-lila.webp',         title: 'Conjunto Lila',         color: 'lila' }
+    ];
+    var n = CONJUNTOS.length, cur = 0;
+    var lightbox = document.getElementById('conjLightbox');
+    var lbImg    = document.getElementById('conjLightboxImg');
+    var lbTitle  = document.getElementById('conjLightboxTitle');
+    var lbWa     = document.getElementById('conjLightboxWa');
+    var lbClose  = document.getElementById('conjLightboxClose');
+    var lbPrev   = document.getElementById('conjLightboxPrev');
+    var lbNext   = document.getElementById('conjLightboxNext');
+    if (!lightbox) return;
 
-    function goTo(i) {
-      cur = ((i % n) + n) % n;
-      track.style.transform = 'translateX(-' + (cur * 100) + '%)';
-      dots.forEach(function(d, j) { d.classList.toggle('active', j === cur); });
+    function waLink(item) {
+      var msg = "Hola Milena's Shoes! Vi el conjunto deportivo " + item.color + " y quiero más información. ¿Qué tallas hay disponibles?";
+      return 'https://wa.me/573227155957?text=' + encodeURIComponent(msg);
     }
 
-    function startAuto() {
-      clearInterval(timer);
-      timer = setInterval(function() { goTo(cur + 1); }, 4500);
+    function render() {
+      var item = CONJUNTOS[cur];
+      lbImg.src = 'assets/Conjuntos-Deportivos/' + item.file;
+      lbImg.alt = item.title;
+      lbTitle.textContent = item.title;
+      lbWa.href = waLink(item);
     }
 
-    document.getElementById('promoPrev').addEventListener('click', function() { goTo(cur - 1); startAuto(); });
-    document.getElementById('promoNext').addEventListener('click', function() { goTo(cur + 1); startAuto(); });
-    dots.forEach(function(d, i) { d.addEventListener('click', function() { goTo(i); startAuto(); }); });
+    function open(idx) {
+      cur = ((idx % n) + n) % n;
+      render();
+      lightbox.classList.add('is-open');
+    }
+    function close() { lightbox.classList.remove('is-open'); }
+    function goPrev() { cur = ((cur - 1) % n + n) % n; render(); }
+    function goNext() { cur = (cur + 1) % n; render(); }
 
-    // Touch/swipe
+    document.querySelectorAll('.conj-card').forEach(function(el) {
+      el.addEventListener('click', function() { open(parseInt(el.dataset.idx, 10) || 0); });
+    });
+    lbPrev.addEventListener('click', function(e) { e.stopPropagation(); goPrev(); });
+    lbNext.addEventListener('click', function(e) { e.stopPropagation(); goNext(); });
+    lbClose.addEventListener('click', close);
+    lightbox.addEventListener('click', function(e) { if (e.target === lightbox) close(); });
+    document.addEventListener('keydown', function(e) {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') close();
+      if (e.key === 'ArrowLeft') goPrev();
+      if (e.key === 'ArrowRight') goNext();
+    });
+
+    // Touch/swipe dentro del lightbox
     var tx = 0;
-    track.addEventListener('touchstart', function(e) { tx = e.touches[0].clientX; }, { passive: true });
-    track.addEventListener('touchend', function(e) {
+    lightbox.addEventListener('touchstart', function(e) { tx = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', function(e) {
       var dx = e.changedTouches[0].clientX - tx;
-      if (Math.abs(dx) > 40) { goTo(dx < 0 ? cur + 1 : cur - 1); startAuto(); }
+      if (Math.abs(dx) > 40) { dx < 0 ? goNext() : goPrev(); }
     }, { passive: true });
-
-    startAuto();
   })();
 
   // ── TESTIMONIOS CAROUSEL ──
