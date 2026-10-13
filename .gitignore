@@ -1,3 +1,11 @@
+# Datos internos: NO publicar (GitHub Pages sirve todo lo versionado).
+# El Excel maestro tiene la columna COSTO; RESENA CLIENTES tiene nombres de clientes.
+*.xlsx
+INFORME SEO/
+Sin uso/
+MEMORIA.md
+.claude/
+
 node_modules/
 package.json
 package-lock.json

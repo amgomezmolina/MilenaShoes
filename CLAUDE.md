@@ -1,5 +1,7 @@
 # Milena's Shoes — Contexto del Proyecto
 
+> **Antes de trabajar, leer `MEMORIA.md`** (historial de cambios, errores cometidos y pendientes). Registrar ahí cada cambio y cada error nuevo.
+
 ## ¿Qué es este proyecto?
 Sitio web de e-commerce para **Milena's Shoes**, tienda de zapatos deportivos importados con sede en **Cali, Colombia**. Todo el negocio opera por WhatsApp; el sitio sirve como vitrina y catálogo.
 
@@ -44,7 +46,8 @@ MILENASHOES/
     │   └── Viejo/                  # Fotos anteriores del kit, archivadas
     ├── 1.webp … 365.webp          # Fotos de productos (WebP, numeración = ID del Excel)
     ├── galeria-1.webp … galeria-5.webp  # Fotos de galería
-    └── LISTA ZAPATILLAS.xlsx       # BASE DE DATOS MAESTRA del inventario
+    ├── car-thumb/{id}.webp         # Miniaturas 480x480 de TODO el catálogo (tarjetas, carrito, carrusel). Generar con: python generar-miniaturas.py
+    └── LISTA ZAPATILLAS.xlsx       # BASE DE DATOS MAESTRA del inventario — LOCAL, NO se versiona (tiene COSTO)
 
 Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones viejas del hero) pendientes de revisión manual.
 ```
@@ -52,7 +55,7 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 ## Estructura de páginas (v3 jun-2026)
 
 ### index.html — Secciones en orden:
-1. `#inicio` — Banner hero: video de fondo (Banner-Hero.mp4, autoplay muted loop) en >700px con overlay de texto (promo medias gratis); imagen estática BANNER-CEL.webp en móvil ≤700px — link a productos.html
+1. `#inicio` — Banner hero: video de fondo (Banner-Hero.mp4, autoplay muted loop) en TODAS las pantallas con overlay de texto (promo medias gratis); BANNER-PC/BANNER-CEL quedan como poster/fallback — link a productos.html
 2. `#novedades` — Carrusel de productos populares (auto-scroll)
 3. `#conjuntos` — Carrusel auto-scroll de 8 conjuntos deportivos (assets/Conjuntos-Deportivos/), marco dorado, click abre lightbox con navegación prev/next/swipe/teclado y botón "Cotizar ahora" a WhatsApp (reemplazó el banner de #promociones)
 4. `#colecciones` — Cards mujer / hombre → link a productos.html?gen=M/H
@@ -64,7 +67,7 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 ### nosotros.html — Secciones:
 - Hero de la página
 - Historia del negocio
-- Stats: +50 clientes, 157 modelos, 4.9 estrellas, 100% online
+- Stats: +50 clientes, 358 modelos, 4.9 estrellas, 100% online
 - Nuestros valores (6 cards)
 - Cómo comprar (4 pasos)
 - Políticas (cambios, envíos, pagos, disponibilidad)
@@ -75,7 +78,7 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 
 | Col | Campo | Descripción |
 |-----|-------|-------------|
-| B | ID | Número de referencia (1–157), coincide con el nombre de la foto |
+| A | NUMERO | Número de referencia, coincide con el nombre de la foto |
 | C | Género | H = Hombre, M = Mujer, M Y H = Unisex (mapear a "U" en JS) |
 | D | Marca | Nombre de la marca |
 | E | Referencia | Nombre del modelo |
@@ -84,7 +87,7 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 | H | Venta | Precio de venta al público |
 | I | Disponible | S = disponible, N = agotado |
 
-**Total actual:** 157 productos (IDs 1–157). Las fotos están en formato `.webp`.
+**Total actual (oct-2026):** 358 productos disponibles en `catalogo.json` (IDs 1–365; los marcados N se ocultan). Las fotos están en formato `.webp`.
 
 **Al agregar un producto nuevo:** la foto debe llamarse `{id}.webp` y guardarse en `assets/`.
 
@@ -94,14 +97,18 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 - Al agregar imágenes nuevas, usar formato `.webp` con calidad 82
 
 ## Catálogo en productos.html
-El catálogo está **hardcodeado** en el array `CATALOG` dentro del `<script>` de `productos.html`. Para actualizar el inventario hay que:
-1. Editar el Excel `LISTA ZAPATILLAS.xlsx`
-2. Reflejar los cambios en el array `CATALOG` de `productos.html` (extensión `.webp`)
-3. Hacer commit y push a GitHub
+El catálogo se carga desde `catalogo.json` (lo usan productos.html y el carrusel de index.html). El array `CATALOG` dentro de productos.html es solo respaldo (desactualizado). Para actualizar el inventario:
+1. Editar el Excel `LISTA ZAPATILLAS.xlsx` (local)
+2. Correr `actualizar-inventario.ps1` → regenera `catalogo.json` y hace commit + push (requiere Excel instalado)
+3. El script ya corre `python generar-miniaturas.py` (requiere Pillow: `python -m pip install --user pillow`) y normaliza marcas/tallas (tabla `$erratas`)
+4. Actualizar el conteo "N modelos" en las metas de index/productos/nosotros
 
 ## Lógica del catálogo (productos.html)
 - Filtro por género: tabs "Todos / Mujer / Hombre" — Unisex (U) aparece en ambos
-- Filtro por marca: dropdown generado dinámicamente desde el CATALOG
+- Filtro por marca y por talla (36–45): dropdowns generados desde el catálogo
+- Búsqueda por texto (marca, modelo o #número). Los filtros quedan en la URL (?gen=M&talla=38&marca=NIKE&q=...)
+- Carrito guardado en localStorage (clave ms_cart_v1)
+- Analytics: evento click_whatsapp (origen, zapato) en las 3 páginas
 - Carrito: permite agregar varios productos, elegir talla, y enviar pedido por WhatsApp
 - El mensaje de WhatsApp incluye: número de zapato, marca, referencia, género, talla seleccionada
 
@@ -138,7 +145,7 @@ El catálogo está **hardcodeado** en el array `CATALOG` dentro del `<script>` d
 
 ## Cómo publicar cambios
 ```bash
-cd C:\Users\Manuel\Desktop\MILENASHOES
+cd C:\Users\Invited\Desktop\MILENASHOES
 git add -A
 git commit -m "descripción del cambio"
 git push origin main
@@ -147,6 +154,8 @@ GitHub Pages publica automáticamente en 1–3 minutos.
 
 ## Notas técnicas
 - El sitio es **HTML/CSS/JS puro**, sin framework ni backend
+- Probar en local: `python -m http.server 8080` y abrir http://localhost:8080 (ver `.claude/launch.json`)
+- **Todo lo versionado se publica en la web** (GitHub Pages). Nunca versionar Excel, informes o datos privados
 - Google Analytics: ID `G-Y4XM6RVM2W`
 - Google Search Console verificado
 - Las imágenes usan `loading="lazy"` y formato `webp` para performance

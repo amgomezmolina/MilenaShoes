@@ -195,6 +195,7 @@
 <div class="mobile-nav" id="mobileNav">
   <button class="mobile-close" id="mobileClose">✕</button>
   <a href="index.html">Inicio</a>
+  <a href="index.html#colecciones">Colecciones</a>
   <a href="productos.html">Catálogo</a>
   <a href="nosotros.html">Nosotros</a>
   <a href="index.html#testimonios">Reseñas</a>
@@ -226,7 +227,7 @@
         <h2 class="story-h2">Nació en <em>Cali</em>,<br>para todo <em>Colombia</em></h2>
         <p class="story-p">Milena's Shoes nació con una idea simple: hacer accesibles los mejores modelos de calzado deportivo del momento. Sin intermediarios, sin precios inflados, con atención directa y personalizada.</p>
         <p class="story-p">Desde Cali, Valle del Cauca, gestionamos pedidos para clientes en toda Colombia. Cada par llega a tu puerta con la misma calidad que encontrarías en cualquier tienda de moda del país.</p>
-        <p class="story-p">Y si buscas el regalo perfecto, tenemos algo especial: nuestros kits incluyen zapatos + rosa + chocolatina + tarjeta personalizada. Todo listo para regalar, todo empacado con amor.</p>
+        <p class="story-p">Y si buscas el regalo perfecto, tenemos algo especial: nuestros kits incluyen zapatillas + termo con medidor de temperatura + chocolates Ferrero Rocher + 3 pares de medias. Todo listo para regalar, todo empacado con amor.</p>
       </div>
     </div>
   </div>
@@ -282,7 +283,7 @@
       <div class="value-card rv d1">
         <div class="value-icon">🎁</div>
         <div class="value-title">Kits de regalo únicos</div>
-        <div class="value-desc">Somos los únicos en Cali con kits de regalo completos: zapatos + rosa + chocolatina + tarjeta personalizada con tu mensaje. El regalo que todos recuerdan.</div>
+        <div class="value-desc">Kits de regalo completos: zapatillas + termo con medidor de temperatura + chocolates Ferrero Rocher + 3 pares de medias. Domicilio gratis en Cali y Jamundí. El regalo que todos recuerdan.</div>
       </div>
       <div class="value-card rv d2">
         <div class="value-icon">💰</div>
@@ -386,6 +387,11 @@
 </footer>
 
 <script>
+  // Google Analytics: cuenta los clics hacia WhatsApp (evento "click_whatsapp")
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (a && typeof gtag === 'function') gtag('event', 'click_whatsapp', { origen: 'nosotros' });
+  });
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
   const ham = document.getElementById('ham');

@@ -150,7 +150,8 @@
     .mobile-close { position: absolute; top: 20px; right: 28px; font-size: 1.5rem; color: var(--muted); cursor: pointer; background: none; border: none; }
 
     /* ── HERO BANNER ── */
-    #inicio { padding-top: 80px; margin: 0; display: block; line-height: 0; background: #060606; }
+    /* padding completo (no solo top): si no, hereda los laterales/inferior de "section" y el video queda con bordes negros */
+    #inicio { padding: 80px 0 0; margin: 0; display: block; line-height: 0; background: #060606; }
     .hero-banner-link { display: block; line-height: 0; position: relative; }
     .hero-banner-img { width: 100%; height: auto; display: block; }
     @media(max-width:960px) { #inicio { padding-top: 66px; } }
@@ -187,10 +188,6 @@
     .carousel-track { display: flex; gap: 14px; width: max-content; animation: carScroll 50s linear infinite; padding: 0 7px; }
     @media (hover: hover) and (pointer: fine) { .carousel-track:hover { animation-play-state: paused; } }
     @keyframes carScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .car-card { width: 230px; flex-shrink: 0; background: var(--bg-4); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
-    .car-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-5px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
-    .car-img { width: 230px; height: 230px; object-fit: cover; display: block; transition: transform 0.5s ease; }
-    .car-card:hover .car-img { transform: scale(1.06); overflow: hidden; }
     .car-info { padding: 10px 12px 14px; }
     .car-id { font-size: 0.52rem; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); }
     .car-marca { font-size: 0.66rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -329,7 +326,7 @@
     @media(max-width:860px) { .info-strip { flex-direction: column; } .contact-ctas { grid-template-columns: 1fr; } }
     @media(max-width:700px) { #contacto { padding: 56px 24px; } }
 
-    /* ── CARRUSEL: imágenes más grandes ── */
+    /* ── CARRUSEL "Disponibles ahora": tarjetas ── */
     .car-card { width: 200px; flex-shrink: 0; background: var(--bg-4); border: 1px solid var(--border); cursor: pointer; transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s; }
     .car-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-5px); box-shadow: 0 14px 40px rgba(0,0,0,0.5); }
     .car-img { width: 200px; height: 200px; object-fit: cover; display: block; transition: transform 0.5s ease; }
@@ -412,6 +409,7 @@
   <button class="mobile-close" id="mobileClose">✕</button>
   <a href="#inicio">Inicio</a>
   <a href="#colecciones">Colecciones</a>
+  <a href="#conjuntos">Conjuntos</a>
   <a href="productos.html">Catálogo</a>
   <a href="nosotros.html">Nosotros</a>
   <a href="#testimonios">Reseñas</a>
@@ -445,7 +443,7 @@
     </video>
     <div class="hero-text-overlay">
       <p class="hero-ov-tag rv">Milena's Shoes</p>
-      <h1 class="hero-ov-title rv d1">Compra 1 par y recibe<br>1 par de medias <em>gratis</em></h1>
+      <p class="hero-ov-title rv d1">Compra 1 par y recibe<br>1 par de medias <em>gratis</em></p>
       <p class="hero-ov-sub rv d2">Zapatillas importadas · Envíos a todo Colombia</p>
       <span class="hero-ov-cta rv d3">Ver catálogo&nbsp;→</span>
     </div>
@@ -534,11 +532,11 @@
   </div>
 
   <div class="lightbox" id="conjLightbox">
-    <div class="lightbox-close" id="conjLightboxClose">&times;</div>
+    <button type="button" class="lightbox-close" id="conjLightboxClose" aria-label="Cerrar">&times;</button>
     <button class="lightbox-arrow lightbox-arrow-l" id="conjLightboxPrev" aria-label="Conjunto anterior">&#8249;</button>
     <button class="lightbox-arrow lightbox-arrow-r" id="conjLightboxNext" aria-label="Siguiente conjunto">&#8250;</button>
     <div class="lightbox-content">
-      <img id="conjLightboxImg" src="" alt="">
+      <img id="conjLightboxImg" alt="">
       <div class="lightbox-title" id="conjLightboxTitle"></div>
       <div class="lightbox-actions">
         <a class="lightbox-wa" id="conjLightboxWa" href="#" target="_blank" rel="noopener">
@@ -616,9 +614,9 @@
   </div>
 
   <div class="lightbox" id="kitLightbox">
-    <div class="lightbox-close" id="kitLightboxClose">&times;</div>
+    <button type="button" class="lightbox-close" id="kitLightboxClose" aria-label="Cerrar">&times;</button>
     <div class="lightbox-content">
-      <img id="kitLightboxImg" src="" alt="">
+      <img id="kitLightboxImg" alt="">
       <div class="lightbox-title" id="kitLightboxTitle"></div>
       <div class="lightbox-actions">
         <button type="button" class="lightbox-switch" id="kitLightboxSwitch"></button>
@@ -958,6 +956,17 @@
 </footer>
 
 <script>
+  // ── Google Analytics: cuenta los clics hacia WhatsApp (evento "click_whatsapp") ──
+  function trackWa(origen, zapato) {
+    if (typeof gtag === 'function') gtag('event', 'click_whatsapp', { origen: origen, zapato: zapato || '' });
+  }
+  document.addEventListener('click', function(e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+    if (!a) return;
+    var sec = a.closest('section, nav, footer');
+    trackWa(sec && sec.id ? sec.id : 'enlace');
+  });
+
   // ── Nav scroll ──
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
@@ -986,6 +995,8 @@
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('vis'); });
   }, { threshold: 0.08, rootMargin: '0px 0px -20px 0px' });
   document.querySelectorAll('.rv,.rv-l,.rv-r').forEach(el => revObs.observe(el));
+  // El texto del hero esta arriba de todo: se anima de una vez, sin esperar al observador
+  requestAnimationFrame(() => document.querySelectorAll('.hero-text-overlay .rv').forEach(el => el.classList.add('vis')));
 
   // ── CARRUSEL ──
   (function() {
@@ -1026,14 +1037,18 @@
       // memoria en moviles y el carrusel se congelaba/vaciaba a los pocos segundos.
       img.src = 'assets/car-thumb/' + p.id + '.webp';
       img.onerror = function() { this.onerror = null; this.src = 'assets/' + p.id + '.webp'; };
+      img.width = 480; img.height = 480; img.decoding = 'async';
       img.alt = p.m + ' ' + p.r + ' ' + (p.g==='H'?'hombre':p.g==='M'?'mujer':'unisex') + ' ' + p.t + ' — Milena\'s Shoes Cali Colombia';
       img.loading = 'eager'; // el carrusel se mueve con CSS transform, no scroll real: "lazy" nunca detecta que entran a la vista
       imgWrap.appendChild(img);
       var info = document.createElement('div'); info.className = 'car-info';
       var ref = p.r.length > 16 ? p.r.substring(0,14)+'…' : p.r;
-      info.innerHTML = '<div class="car-id">' + p.m + '</div><div class="car-marca">' + ref + '</div>';
+      var idEl = document.createElement('div'); idEl.className = 'car-id'; idEl.textContent = p.m;
+      var refEl = document.createElement('div'); refEl.className = 'car-marca'; refEl.textContent = ref;
+      info.appendChild(idEl); info.appendChild(refEl);
       card.appendChild(imgWrap); card.appendChild(info);
       card.addEventListener('click', function() {
+        trackWa('carrusel_novedades', p.id);
         window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(buildMsgC(p)), '_blank');
       });
       return card;
@@ -1219,6 +1234,7 @@
         (function(idx) {
           var d = document.createElement('button');
           d.className = 'tg-dot' + (idx === 0 ? ' active' : '');
+          d.setAttribute('aria-label', 'Reseñas, página ' + (idx + 1));
           d.addEventListener('click', function() { goTo(idx); startAuto(); });
           dotsEl.appendChild(d);
         })(i);
@@ -1247,7 +1263,14 @@
       }
     }, { passive: true });
 
-    window.addEventListener('resize', function() { buildDots(); goTo(0); });
+    // Solo si cambia el ANCHO: en celulares, al hacer scroll la barra del navegador
+    // cambia la altura y dispara "resize", lo que reiniciaba las reseñas a la pagina 1.
+    var lastW = window.innerWidth;
+    window.addEventListener('resize', function() {
+      if (window.innerWidth === lastW) return;
+      lastW = window.innerWidth;
+      buildDots(); goTo(0);
+    });
 
     buildDots();
     startAuto();

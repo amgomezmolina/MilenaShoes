@@ -75,6 +75,32 @@ Write-Host "Encabezados en fila $headerRow — Columnas: NUM=$colNum GEN=$colGen
 # Encontrar ultima fila
 $lastRow = $ws.Cells.SpecialCells(11).Row
 
+# ── Limpieza de datos ──
+# Corrige errores de digitacion del Excel para que el filtro de marcas de la web
+# no muestre duplicados ("SKRCHERS" y "SKECHERS"). Agregar aqui los nuevos que aparezcan.
+$erratas = [ordered]@{
+  'NE BALANCE'   = 'NEW BALANCE'
+  'OF WHITE'     = 'OFF WHITE'
+  'LOIS VUITTON' = 'LOUIS VUITTON'
+  'SKRCHERS'     = 'SKECHERS'
+  'OC ON CLOUD'  = 'ON CLOUD'
+}
+# Marcas que en realidad son modelos de otra marca
+$modeloComoMarca = @{ 'SAMBA' = 'ADIDAS'; 'SUPERSTAR' = 'ADIDAS'; 'UNDER' = 'UNDER ARMOUR' }
+
+function Normalize-Texto([string]$s) {
+  $s = ($s -replace '\s+', ' ').Trim().ToUpper()
+  foreach ($k in $erratas.Keys) { $s = $s -replace "\b$([regex]::Escape($k))\b", $erratas[$k] }
+  return $s
+}
+
+# "36 AL 39", "EU 36 AL  39" -> "EU 36 AL 39"
+function Normalize-Talla([string]$s) {
+  $s = ($s -replace '\s+', ' ').Trim().ToUpper()
+  if ($s -match '^(EU )?(\d+) AL (\d+)$') { return "EU $($Matches[2]) AL $($Matches[3])" }
+  return $s
+}
+
 # Leer productos
 $products = @()
 $skipped  = 0
@@ -102,12 +128,20 @@ for ($r = ($headerRow + 1); $r -le $lastRow; $r++) {
     if ($null -ne $pv) { $p = [int]$pv }
   }
 
+  $marca = Normalize-Texto "$($ws.Cells.Item($r,$colMarca).Value2)"
+  $ref   = Normalize-Texto "$($ws.Cells.Item($r,$colRef).Value2)"
+  # Modelos que en el Excel quedaron escritos en la columna MARCA
+  if ($modeloComoMarca.ContainsKey($marca)) {
+    if ($ref -notmatch "^$([regex]::Escape($marca))\b") { $ref = "$marca $ref".Trim() }
+    $marca = $modeloComoMarca[$marca]
+  }
+
   $products += [ordered]@{
     id = [int]$num
     g  = $gNorm
-    m  = "$($ws.Cells.Item($r,$colMarca).Value2)".Trim()
-    r  = "$($ws.Cells.Item($r,$colRef).Value2)".Trim()
-    t  = "$($ws.Cells.Item($r,$colTalla).Value2)".Trim()
+    m  = $marca
+    r  = $ref
+    t  = Normalize-Talla "$($ws.Cells.Item($r,$colTalla).Value2)"
     p  = $p
   }
 }
@@ -125,18 +159,28 @@ $json = $jsonArr | ConvertTo-Json -Compress
 [System.IO.File]::WriteAllText($jsonPath, $json, [System.Text.Encoding]::UTF8)
 Write-Host "catalogo.json actualizado: $($products.Count) productos" -ForegroundColor Green
 
-# Git push (incluye catalogo.json, Excel actualizado y cualquier foto nueva)
+# Miniaturas livianas para el catalogo y el carrusel (assets/car-thumb)
+Write-Host ""
+Write-Host "Generando miniaturas..." -ForegroundColor Cyan
+python (Join-Path $base "generar-miniaturas.py")
+if ($LASTEXITCODE -ne 0) {
+  Write-Host "Aviso: algunas miniaturas no se generaron (la web usara la foto grande)." -ForegroundColor Yellow
+  Write-Host "Si dice 'No module named PIL': python -m pip install --user pillow" -ForegroundColor Yellow
+}
+
+# Git push (incluye catalogo.json y cualquier foto nueva).
+# El Excel NO se sube: tiene la columna COSTO y GitHub Pages lo dejaria descargable al publico.
 Write-Host ""
 Write-Host "Subiendo a GitHub..." -ForegroundColor Cyan
 Set-Location $base
 git add catalogo.json
-git add "assets/LISTA ZAPATILLAS.xlsx"
 git add "assets/*.jpeg"
 git add "assets/*.jpg"
 git add "assets/*.png"
 git add "assets/*.webp"
 git add "assets-thumb/*.jpeg"
 git add "assets-thumb/*.jpg"
+git add "assets/car-thumb/*.webp"
 $status = git status --porcelain
 if ($status) {
   git commit -m "inventario: $($products.Count) productos disponibles ($(Get-Date -Format 'yyyy-MM-dd'))"
