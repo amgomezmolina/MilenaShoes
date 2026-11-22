@@ -49,7 +49,7 @@ Write-Host "Hoja encontrada: $($ws.Name)"
 # Encontrar fila de encabezados (buscar NUMERO en cols 1-5, filas 1-5)
 $headerRow = $null
 $colNum = $null; $colGen = $null; $colMarca = $null
-$colRef = $null; $colTalla = $null; $colVenta = $null; $colDisp = $null
+$colRef = $null; $colTalla = $null; $colVenta = $null; $colDisp = $null; $colCat = $null
 
 for ($r = 1; $r -le 5; $r++) {
   for ($c = 1; $c -le 12; $c++) {
@@ -61,6 +61,7 @@ for ($r = 1; $r -le 5; $r++) {
     if ($v -eq "TALLA")      { $colTalla = $c }
     if ($v -in @("VENTA","PRECIO")) { $colVenta = $c }
     if ($v -eq "DISPONIBLE") { $colDisp  = $c }
+    if ($v -eq "CATEGORIA")  { $colCat   = $c }
   }
   if ($null -ne $headerRow) { break }
 }
@@ -86,7 +87,7 @@ $erratas = [ordered]@{
   'OC ON CLOUD'  = 'ON CLOUD'
 }
 # Marcas que en realidad son modelos de otra marca
-$modeloComoMarca = @{ 'SAMBA' = 'ADIDAS'; 'SUPERSTAR' = 'ADIDAS'; 'UNDER' = 'UNDER ARMOUR' }
+$modeloComoMarca = @{ 'SAMBA' = 'ADIDAS'; 'SUPERSTAR' = 'ADIDAS'; 'UNDER' = 'UNDER ARMOUR'; 'JORDAN' = 'NIKE' }
 
 function Normalize-Texto([string]$s) {
   $s = ($s -replace '\s+', ' ').Trim().ToUpper()
@@ -136,7 +137,7 @@ for ($r = ($headerRow + 1); $r -le $lastRow; $r++) {
     $marca = $modeloComoMarca[$marca]
   }
 
-  $products += [ordered]@{
+  $prod = [ordered]@{
     id = [int]$num
     g  = $gNorm
     m  = $marca
@@ -144,6 +145,10 @@ for ($r = ($headerRow + 1); $r -le $lastRow; $r++) {
     t  = Normalize-Talla "$($ws.Cells.Item($r,$colTalla).Value2)"
     p  = $p
   }
+  # Conjuntos deportivos: columna CATEGORIA = CONJUNTO (la agrega importar-lote.py)
+  $cat = if ($null -ne $colCat) { "$($ws.Cells.Item($r,$colCat).Value2)".Trim().ToUpper() } else { "" }
+  if ($cat.StartsWith("CONJ") -or $ref.StartsWith("CONJUNTO")) { $prod.c = "C" }
+  $products += $prod
 }
 
 $wb.Close($false)

@@ -9,7 +9,7 @@ Sitio web de e-commerce para **Milena's Shoes**, tienda de zapatos deportivos im
 - **Web en producción:** https://milenashoes.online
 - **Catálogo:** https://milenashoes.online/productos.html
 - **Nosotros:** https://milenashoes.online/nosotros.html
-- **Repositorio GitHub:** https://github.com/ManuelMina/MilenaShoes
+- **Repositorio GitHub:** https://github.com/amgomezmolina/MilenaShoes (antes ManuelMina/MilenaShoes)
 - **Deploy:** GitHub Pages (rama `main` → dominio personalizado via CNAME)
 - **Instagram:** @milenashoes26
 - **WhatsApp:** +57 322 715 5957
@@ -57,7 +57,7 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 ### index.html — Secciones en orden:
 1. `#inicio` — Banner hero: video de fondo (Banner-Hero.mp4, autoplay muted loop) en TODAS las pantallas con overlay de texto (promo medias gratis); BANNER-PC/BANNER-CEL quedan como poster/fallback — link a productos.html
 2. `#novedades` — Carrusel de productos populares (auto-scroll)
-3. `#conjuntos` — Carrusel auto-scroll de 8 conjuntos deportivos (assets/Conjuntos-Deportivos/), marco dorado, click abre lightbox con navegación prev/next/swipe/teclado y botón "Cotizar ahora" a WhatsApp (reemplazó el banner de #promociones)
+3. `#conjuntos` — Carrusel auto-scroll armado con JS: conjuntos de catalogo.json ("c":"C") + los 8 anteriores (assets/Conjuntos-Deportivos/, array CONJUNTOS_ANTERIORES), marco dorado, click abre lightbox con navegación prev/next/swipe/teclado y botón "Cotizar ahora" a WhatsApp (reemplazó el banner de #promociones)
 4. `#colecciones` — Cards mujer / hombre → link a productos.html?gen=M/H
 5. `#festivo` — Ocasiones especiales: Cumpleaños, Aniversario, Amor y Amistad, Navidad
 6. `#testimonios` — 17 reseñas Google-style (11 nuevas + 6 anteriores)
@@ -67,7 +67,7 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 ### nosotros.html — Secciones:
 - Hero de la página
 - Historia del negocio
-- Stats: +50 clientes, 358 modelos, 4.9 estrellas, 100% online
+- Stats: +50 clientes, 387 modelos, 4.9 estrellas, 100% online
 - Nuestros valores (6 cards)
 - Cómo comprar (4 pasos)
 - Políticas (cambios, envíos, pagos, disponibilidad)
@@ -84,12 +84,14 @@ Nota: "Sin uso/" en la raíz del proyecto guarda banners descartados (versiones 
 | E | Referencia | Nombre del modelo |
 | F | Talla | Rango de tallas, ej: "EU 40 AL 44" |
 | G | Costo | Precio de compra (NO mostrar al público) |
-| H | Venta | Precio de venta al público |
+| H | Venta | Precio de venta al público — fórmula `=COSTO+45000` en todas las zapatillas (conjuntos: sin definir) |
 | I | Disponible | S = disponible, N = agotado |
 
-**Total actual (oct-2026):** 358 productos disponibles en `catalogo.json` (IDs 1–365; los marcados N se ocultan). Las fotos están en formato `.webp`.
+**Total actual (nov-2026):** 394 productos en `catalogo.json` = 387 zapatillas + 7 conjuntos (`"c":"C"`), IDs 1–402. Las fotos están en formato `.webp`.
 
 **Al agregar un producto nuevo:** la foto debe llamarse `{id}.webp` y guardarse en `assets/`.
+
+**Lotes nuevos (Excel + fotos numeradas desde 1):** `python importar-lote.py "<carpeta>"` (vista previa en catalogo.json) y luego con `--maestro` para agregarlos al Excel maestro. Asigna IDs nuevos (nunca reutiliza los números del lote). Después subir `NUEVOS_DESDE` (productos.html) y `NEW_ARRIVALS_FROM` (index.html) al primer ID del lote.
 
 ## Imágenes — Formato WebP (desde jun-2026)
 - Todas las imágenes de productos, galería y banners se convirtieron a `.webp`
@@ -104,7 +106,7 @@ El catálogo se carga desde `catalogo.json` (lo usan productos.html y el carruse
 4. Actualizar el conteo "N modelos" en las metas de index/productos/nosotros
 
 ## Lógica del catálogo (productos.html)
-- Filtro por género: tabs "Todos / Mujer / Hombre" — Unisex (U) aparece en ambos
+- Pestañas "Todos / Mujer / Hombre / Conjuntos" — Unisex (U) aparece en Mujer y Hombre; Mujer/Hombre solo muestran zapatillas; Conjuntos = productos con "c":"C"
 - Filtro por marca y por talla (36–45): dropdowns generados desde el catálogo
 - Búsqueda por texto (marca, modelo o #número). Los filtros quedan en la URL (?gen=M&talla=38&marca=NIKE&q=...)
 - Carrito guardado en localStorage (clave ms_cart_v1)

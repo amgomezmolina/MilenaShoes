@@ -4,6 +4,8 @@
 INFORME SEO/
 Sin uso/
 MEMORIA.md
+lotes-importados.csv
+rediseno/
 .claude/
 
 node_modules/
@@ -20,3 +22,4 @@ Thumbs.db
 
 # Video fuente sin editar (pesado, trae marca de agua de terceros) — solo se publica assets/Banner/Banner-Hero.mp4
 assets/Banner/Banner-Video.mp4
+vista-previa/
