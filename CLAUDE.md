@@ -1,4 +1,4 @@
-# Milena's Shoes — Contexto del Proyecto
+﻿# Milena's Shoes — Contexto del Proyecto
 
 > **Antes de trabajar, leer `MEMORIA.md`** (historial de cambios, errores cometidos y pendientes). Registrar ahí cada cambio y cada error nuevo.
 
@@ -109,7 +109,7 @@ El catálogo se carga desde `catalogo.json` (lo usan productos.html y el carruse
 - Pestañas "Todos / Mujer / Hombre / Conjuntos" — Unisex (U) aparece en Mujer y Hombre; Mujer/Hombre solo muestran zapatillas; Conjuntos = productos con "c":"C"
 - Filtro por marca y por talla (36–45): dropdowns generados desde el catálogo
 - Búsqueda por texto (marca, modelo o #número). Los filtros quedan en la URL (?gen=M&talla=38&marca=NIKE&q=...)
-- Carrito guardado en localStorage (clave ms_cart_v1)
+- Carrito guardado en localStorage (clave ms_cart; nombre en ms_name)
 - Analytics: evento click_whatsapp (origen, zapato) en las 3 páginas
 - Carrito: permite agregar varios productos, elegir talla, y enviar pedido por WhatsApp
 - El mensaje de WhatsApp incluye: número de zapato, marca, referencia, género, talla seleccionada
