@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Catálogo de Zapatos | Milena's Shoes</title>
   <meta name="description" content="Catálogo de 387 modelos de zapatos deportivos para hombre y mujer, y conjuntos deportivos. Desde $130.000 COP. Nike, Adidas, Jordan, Vans y más. Pedidos por WhatsApp desde Cali, Colombia.">
   <meta name="robots" content="index, follow">
@@ -745,7 +746,7 @@ $('btnCheckout').addEventListener('click', function(){
   lines.push('', 'Por favor confirmar disponibilidad y precios. ¡Gracias!');
   typeof gtag==='function' && gtag('event','begin_checkout',{value:total,currency:'COP'});
   trackWa('carrito');
-  window.open(waLink(lines.join('\n')), '_blank');
+  window.open(waLink(lines.join('\n')), '_blank', 'noopener');
 });
 
 /* Paneles */

@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Milena's Shoes | Zapatos Deportivos Cali Colombia</title>
 
   <!-- SEO -->
@@ -1011,7 +1012,7 @@
       card.appendChild(imgWrap); card.appendChild(info);
       card.addEventListener('click', function() {
         trackWa('carrusel_novedades', p.id);
-        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(buildMsgC(p)), '_blank');
+        window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(buildMsgC(p)), '_blank', 'noopener');
       });
       return card;
     }
