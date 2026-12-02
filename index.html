@@ -115,7 +115,7 @@
       --max-w:  1200px;
     }
 
-    html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: var(--gold) var(--bg-2); }
+    html { scroll-behavior: smooth; scroll-padding-top: 96px; scrollbar-width: thin; scrollbar-color: var(--gold) var(--bg-2); }
     html::-webkit-scrollbar { width: 4px; }
     html::-webkit-scrollbar-track { background: var(--bg-2); }
     html::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
@@ -123,9 +123,16 @@
     body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; overflow-x: hidden; line-height: 1.6; }
     a { text-decoration: none; color: inherit; }
 
+    /* ── Cinta de anuncios (igual que productos.html), fija sobre el menú ── */
+    .cinta { position: fixed; top: 0; left: 0; right: 0; z-index: 1001; height: 32px; background: linear-gradient(90deg, #9c7f2f, var(--gold), #9c7f2f); color: #111; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; overflow: hidden; white-space: nowrap; line-height: 32px; }
+    .cinta .pista { display: inline-flex; gap: 56px; animation: cinta 35s linear infinite; }
+    .cinta span::before { content: "✦"; margin-right: 14px; }
+    @keyframes cinta { to { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .cinta .pista { animation: none; } }
+
     /* ── NAV ── */
     nav {
-      position: fixed; top: 0; left: 0; right: 0;
+      position: fixed; top: 32px; left: 0; right: 0;
       z-index: 1000; padding: 22px 48px;
       display: flex; justify-content: space-between; align-items: center;
       transition: all 0.4s ease;
@@ -152,7 +159,7 @@
 
     /* ── HERO BANNER ── */
     /* padding completo (no solo top): si no, hereda los laterales/inferior de "section" y el video queda con bordes negros */
-    #inicio { padding: 80px 0 0; margin: 0; display: block; background: #060606; }
+    #inicio { padding: 112px 0 0; margin: 0; display: block; background: #060606; }
     /* Cabecera tipo catálogo (copiada de productos.html .hero/.collage/.trust, con prefijo hc-) */
     .hc { position: relative; overflow: hidden; padding: 72px 0 56px; border-bottom: 1px solid var(--border);
       background: radial-gradient(900px 420px at 88% 10%, rgba(201,168,76,.13), transparent 60%), radial-gradient(700px 320px at 0% 100%, rgba(233,167,184,.06), transparent 60%), #0e0e0e; }
@@ -202,8 +209,8 @@
     @media(max-width:480px) { .hc-tr { padding: 16px 10px; gap: 10px; } .hc-ic { width: 36px; height: 36px; } .hc-tr span { display: none; } }
     .hero-banner-link { display: block; line-height: 0; position: relative; }
     .hero-banner-img { width: 100%; height: auto; display: block; }
-    @media(max-width:960px) { #inicio { padding-top: 66px; } }
-    @media(max-width:700px) { #inicio { padding-top: 58px; } }
+    @media(max-width:960px) { #inicio { padding-top: 98px; } }
+    @media(max-width:700px) { #inicio { padding-top: 90px; } }
     /* Video de fondo del hero (todas las pantallas) */
     .hero-video { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
     .hero-text-overlay {
@@ -438,6 +445,8 @@
 <h1 class="sr-only">Zapatos Deportivos en Cali — Milena's Shoes Colombia</h1>
 
 <!-- ═══════════ NAVIGATION ═══════════ -->
+<div class="cinta" aria-hidden="true"><div class="pista"><span>Referencias importadas</span><span>Nuevos conjuntos deportivos</span><span>Tallas 36 a 45</span><span>Pedidos por WhatsApp</span><span>Nuevos modelos</span><span>Cali, Colombia</span><span>Referencias importadas</span><span>Nuevos conjuntos deportivos</span><span>Tallas 36 a 45</span><span>Pedidos por WhatsApp</span><span>Nuevos modelos</span><span>Cali, Colombia</span><span>Referencias importadas</span><span>Nuevos conjuntos deportivos</span><span>Tallas 36 a 45</span><span>Pedidos por WhatsApp</span><span>Nuevos modelos</span><span>Cali, Colombia</span><span>Referencias importadas</span><span>Nuevos conjuntos deportivos</span><span>Tallas 36 a 45</span><span>Pedidos por WhatsApp</span><span>Nuevos modelos</span><span>Cali, Colombia</span></div></div>
+
 <nav id="nav">
   <div class="nav-logo">
     <img src="assets/logo.webp" alt="Logo Milena's Shoes">
